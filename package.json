@@ -6,10 +6,10 @@
   "type": "module",
   "scripts": {
     "start:server": "nodemon -e js,ejs server.js",
-    "build:css": "npx @tailwindcss/cli -i ./public/src/main.css -o ./public/src/output.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./public/src/tailwind.css -o ./public/src/output.css --watch",
     "sync:browser": "browser-sync start --proxy \"localhost:3000\" --port 3001 --files \"views/**/*.ejs, public/src/output.css\" --no-ui --no-open",
     "dev": "concurrently --kill-others \"npm run start:server\" \"npm run build:css\" \"npm run sync:browser\"",
-    "build": "npm install && npx @tailwindcss/cli -i ./public/src/main.css -o ./public/src/output.css --minify",
+    "build": "npm install && npx @tailwindcss/cli -i ./public/src/tailwind.css -o ./public/src/output.css --minify",
     "start": "node server.js",
     "start:prod": "NODE_ENV=production node server.js"
   },
